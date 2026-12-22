@@ -4,13 +4,7 @@ import { HeartPulse, Menu, Moon, ChevronDown, X } from "lucide-react";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useApp } from "./Session";
-export const links = [
-  ["/", "Home"],
-  ["/doctors", "Find Specialists"],
-  ["/departments", "Clinics & Departments"],
-  ["/#how", "How It Works"],
-  ["/assistant", "AI Health Assistant"],
-];
+import {links} from "../lib/links";
 export function Brand() {
   return (
     <Link href="/" className="brand">

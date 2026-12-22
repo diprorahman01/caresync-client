@@ -1,6 +1,7 @@
+import {links} from "../lib/links";
 import "./globals.css";
 import { Session } from "../components/Session";
-import { Nav, Brand, links } from "../components/Nav";
+import { Nav, Brand } from "../components/Nav";
 export const metadata = {
   title: "CareSync | Specialist appointments",
   description: "Browse specialists and reserve a consultation in Bangladesh.",
