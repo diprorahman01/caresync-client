@@ -26,6 +26,18 @@ export default function Visits({ visits, reload }) {
             {a.date} · {a.start}–{a.end} · {a.mode} · {a.clinic} · ৳{a.fee} ·{" "}
             {a.payment}
           </div>
+          {a.mode === "Online" &&
+            a.room &&
+            ["Confirmed", "In-Progress"].includes(a.status) && (
+              <a
+                className="action"
+                target="_blank"
+                rel="noreferrer"
+                href={"https://meet.jit.si/CareSyncDemo" + a.room}
+              >
+                Join demo video visit on Jitsi ↗
+              </a>
+            )}
           {a.symptoms && <p>Visit history — {a.symptoms}</p>}
           {patient && a.status === "Pending" && (
             <div className="row flex">
