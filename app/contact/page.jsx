@@ -42,6 +42,14 @@ export default function Contact() {
             For non-urgent support, submit a demo ticket. No live support line
             is staffed.
           </p>
+          {process.env.NEXT_PUBLIC_SUPPORT_PHONE && (
+            <a
+              className="action"
+              href={"tel:" + process.env.NEXT_PUBLIC_SUPPORT_PHONE}
+            >
+              Support · {process.env.NEXT_PUBLIC_SUPPORT_PHONE}
+            </a>
+          )}
           <p>Emergency services in Bangladesh · 999</p>
           <iframe
             title="Dhaka area map"
