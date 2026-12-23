@@ -59,7 +59,7 @@ export default function Assistant() {
         </p>
         <div className={styles.notice}>
           Use fictional examples only. Your question and up to three previous
-          questions may be sent to OpenAI. Leave out names and personal details.
+          questions may be sent to Google Gemini or OpenAI, depending on the configured AI provider. Leave out names and personal details.
         </div>
         {messages.length > 0 && (
           <button
