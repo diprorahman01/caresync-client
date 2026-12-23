@@ -23,7 +23,7 @@ export function Session({ children }) {
         .catch(fail)
         .finally(() => readySet(true));
     else readySet(true);
-    document.documentElement.dataset.theme = localStorage.theme || "light";
+    document.documentElement.dataset.theme = localStorage.theme || "dark";
   }, []);
   function login({ token, user }) {
     localStorage.session = token;
@@ -48,16 +48,18 @@ export function Session({ children }) {
       value={{ user, setUser, config, refresh, ready, login, logout }}
     >
       {children}
-      <Toaster richColors position="top-center" />
+      <Toaster richColors position="bottom-right" />
     </Context.Provider>
   );
 }
 export function Private({ children, role }) {
   const { user, ready } = useApp();
-  if (!ready) return <p>Checking session…</p>;
+  if (!ready)
+    return <p className="panel narrow loading">Checking your session…</p>;
   if (!user)
     return (
-      <div className="panel">
+      <div className="panel result narrow stack">
+        <small>Member access</small>
         <h2>Sign in to continue</h2>
         <a className="btn" href="/login">
           Log in

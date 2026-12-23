@@ -5,7 +5,8 @@ import { toast } from "sonner";
 export default function Contact() {
   return (
     <>
-      <h2>Contact support</h2>
+      <div className="overline">CareSync support</div>
+      <h2>How can we help?</h2>
       <div className="split">
         <form
           className="panel stack"
@@ -22,7 +23,7 @@ export default function Contact() {
         >
           {["name", "email", "subject"].map((k) => (
             <label key={k}>
-              {k}
+              {k[0].toUpperCase() + k.slice(1)}
               <input
                 name={k}
                 type={k === "email" ? "email" : "text"}
@@ -32,11 +33,16 @@ export default function Contact() {
           ))}
           <label>
             Message
-            <textarea name="message" required />
+            <textarea
+              placeholder="Describe your issue without sharing personal health information."
+              name="message"
+              required
+            />
           </label>
-          <button>Submit ticket</button>
+          <button>Send support request</button>
         </form>
-        <div>
+        <div className="panel">
+          <small>Service area</small>
           <h3>Dhaka, Bangladesh</h3>
           <p>
             For non-urgent support, submit a demo ticket. No live support line

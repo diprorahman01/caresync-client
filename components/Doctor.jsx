@@ -43,7 +43,9 @@ export default function Doctor({ d, choose }) {
       <div className="between line">
         <b>{d.fee ? "৳" + d.fee : "No slots"}</b>
         {choose ? (
-          <button onClick={() => choose(d)}>View slots</button>
+          <button className="soft" onClick={() => choose(d)}>
+            View slots
+          </button>
         ) : (
           <Link className="row action" href={"/doctors?id=" + d._id}>
             View profile <ArrowUpRight size={16} />

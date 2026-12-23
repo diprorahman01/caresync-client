@@ -30,7 +30,19 @@ export default function Profile() {
     <Private>
       {user && (
         <form className="narrow panel stack" onSubmit={save}>
-          <h2>My profile</h2>
+          <div className="row">
+            <span className="initial">{user.name[0]}</span>
+            <div>
+              <h3>{user.name}</h3>
+              <small>{user.email}</small>
+            </div>
+          </div>
+          <div className="line">
+            <h2>Profile settings</h2>
+            <small>
+              Update your public profile using fictional details only.
+            </small>
+          </div>
           {["name", "phone", "bio", "avatar"].map((k) => (
             <label key={k}>
               {k === "avatar" ? "Avatar URL" : k}
@@ -38,10 +50,10 @@ export default function Profile() {
             </label>
           ))}
           <label>
-            Upload a public avatar via ImgBB
+            Upload a public photo to ImgBB · Up to 2 MB
             <input type="file" accept="image/jpeg,image/png" name="file" />
           </label>
-          <button>Save profile</button>
+          <button>Save changes</button>
         </form>
       )}
     </Private>

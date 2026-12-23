@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { CircleCheck, Clock, ArrowRight } from "lucide-react";
 import { api } from "../lib/api";
 export default function Outcome({ status }) {
   const [message, set] = useState("Checking appointment…");
@@ -20,17 +21,27 @@ export default function Outcome({ status }) {
     else
       set(
         status === "success"
-          ? "Check your booking confirmation in your dashboard."
+          ? "Check your payment and booking status in the dashboard."
           : status === "fail"
-            ? "Payment could not be completed. Please retry."
+            ? "Payment could not be completed."
             : "Checkout cancelled.",
       );
   }, [status]);
   return (
-    <div className="panel narrow">
-      <h2>{message}</h2>
+    <div className="panel narrow result stack">
+      {message === "Payment verified" ? (
+        <CircleCheck size={52} />
+      ) : (
+        <Clock size={45} />
+      )}
+      <small>CareSync · Sandbox checkout</small>
+      <h2 aria-live="polite">{message}</h2>
+      <p>
+        Check your appointment and payment history before starting another
+        checkout.
+      </p>
       <a className="btn" href="/dashboard/patient">
-        My appointments
+        My appointments <ArrowRight size={17} />
       </a>
     </div>
   );

@@ -3,6 +3,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Private, fail } from "../../../components/Session";
 import { api } from "../../../lib/api";
+import Workspace from "../../../components/Workspace";
 import Patient from "../../../components/Patient";
 import Admin from "../../../components/Admin";
 import Operator from "../../../components/Operator";
@@ -33,17 +34,7 @@ function Board({ role }) {
     return () => clearInterval(timer);
   }, [role]);
   const View = { admin: Admin, operator: Operator, patient: Patient }[role];
-  return (
-    <>
-      <div className="between">
-        <h2 style={{ textTransform: "capitalize" }}>{role} dashboard</h2>
-        <button className="link" onClick={reload}>
-          Refresh
-        </button>
-      </div>
-      {data ? <View {...data} reload={reload} /> : <p>Loading dashboard…</p>}
-    </>
-  );
+  return <Workspace role={role} data={data} reload={reload} View={View} />;
 }
 export default function Page() {
   const { role } = useParams();

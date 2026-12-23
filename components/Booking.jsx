@@ -33,9 +33,15 @@ export default function Booking({ doc, close }) {
     }
   }
   return (
-    <form className="panel stack" onSubmit={book}>
+    <form className="panel stack booking" onSubmit={book}>
       <div className="between">
-        <h2>{doc.name}</h2>
+        <div className="row">
+          <img className="portrait" src={doc.avatar || "/6.jpg"} alt="" />
+          <div>
+            <small>{doc.department}</small>
+            <h2>{doc.name}</h2>
+          </div>
+        </div>
         <button type="button" className="link" onClick={close}>
           Close ×
         </button>
@@ -44,7 +50,7 @@ export default function Booking({ doc, close }) {
         {doc.department} · {doc.clinic} · {doc.city} · {doc.license}
       </div>
       <p>{doc.bio}</p>
-      <b>Available appointments · Dhaka time</b>
+      <b>Choose a time · Bangladesh (UTC+6)</b>
       <div className="grid">
         {slots === null
           ? "Loading times…"
@@ -52,6 +58,7 @@ export default function Booking({ doc, close }) {
             ? slots.map((s) => (
                 <button
                   type="button"
+                  aria-pressed={slot === s._id}
                   className={slot === s._id ? "" : "soft"}
                   key={s._id}
                   onClick={() => pick(s._id)}
@@ -62,12 +69,12 @@ export default function Booking({ doc, close }) {
             : "No appointments available."}
       </div>
       <label>
-        Visit reason / relevant history (fictional examples only)
+        What would you like to discuss? Use fictional details only.
         <textarea name="symptoms" maxLength={1500} />
       </label>
       <button disabled={!slot || (!!user && user.role !== "patient")}>
         {user?.role === "patient"
-          ? "Reserve appointment"
+          ? "Reserve and continue to payment"
           : user
             ? "Patient account required"
             : "Sign in to reserve"}

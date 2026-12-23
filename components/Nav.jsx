@@ -1,15 +1,25 @@
 "use client";
 import Link from "next/link";
-import { HeartPulse, Menu, Moon, ChevronDown, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Menu,
+  Moon,
+  Sun,
+  Sparkles,
+  ChevronDown,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useApp } from "./Session";
-import {links} from "../lib/links";
+import { links } from "../lib/links";
 export function Brand() {
   return (
     <Link href="/" className="brand">
-      <HeartPulse size={31} strokeWidth={2.5} />
-      CareSync
+      <img src="/holo-logo.svg" alt="" width="52" height="52" />
+      <span>
+        Care<em>Sync</em>
+      </span>
     </Link>
   );
 }
@@ -29,7 +39,13 @@ export function Nav() {
               className={path === url ? "current" : ""}
               href={url}
             >
-              {title}
+              {url === "/assistant" && <Sparkles size={15} />}
+              {{
+                "/doctors": "Find Doctors",
+                "/departments": "Clinics",
+                "/assistant": "AI Assistant",
+                "/#how": "How it works",
+              }[url] || title}
             </Link>
           ))}
         </nav>
@@ -43,26 +59,36 @@ export function Nav() {
                 e.dataset.theme === "dark" ? "light" : "dark";
             }}
           >
-            <Moon size={18} />
+            <Moon className="moon" size={18} />
+            <Sun className="sun" size={18} />
           </button>
           {user ? (
-            <details key={path}>
+            <details
+              key={path}
+              onClick={(e) => {
+                if (e.target.closest(".drop")) e.currentTarget.open = false;
+              }}
+            >
               <summary className="row">
                 {user.avatar ? (
                   <img className="avatar" src={user.avatar} alt="" />
-                ) : null}
-                <span>
+                ) : (
+                  <span className="initial">{user.name[0]}</span>
+                )}
+                <span className="navName">
                   {user.name.split(" ")[0]}
                   <small>{user.role}</small>
                 </span>
                 <ChevronDown size={15} />
               </summary>
               <div className="drop">
-                <Link href={"/dashboard/" + user.role}>Dashboard</Link>
+                <a href={"/dashboard/" + user.role + "#overview"}>Dashboard</a>
                 <a href={"/dashboard/" + user.role + "#queue"}>
                   {user.role === "patient"
                     ? "My appointments"
-                    : "Schedule queue"}
+                    : user.role === "admin"
+                      ? "Transactions"
+                      : "Schedule queue"}
                 </a>
                 <Link href="/profile">Profile settings</Link>
                 <button onClick={logout}>Log out</button>
@@ -70,13 +96,14 @@ export function Nav() {
             </details>
           ) : (
             <>
-              <Link href="/login">Login</Link>
+              <Link href="/login">Log in</Link>
               <Link className="btn" href="/register">
-                Register
+                Get started <ArrowUpRight size={17} />
               </Link>
             </>
           )}
           <button
+            aria-expanded={open}
             aria-label="Toggle menu"
             className="icon menu"
             onClick={() => set(!open)}

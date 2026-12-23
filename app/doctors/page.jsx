@@ -32,14 +32,16 @@ export default function Doctors() {
   const page = +(q?.page || 1);
   return (
     <>
-      <h2>Find specialists</h2>
+      <div className="overline">Specialist directory</div>
+      <h2>{q?.ids && !q.id ? "Saved specialists" : "Find your doctor"}</h2>
+      <p>Compare consultation fees and choose a convenient time.</p>
       {q && (
         <form className="filters" action="/doctors">
           <input
             aria-label="Search"
             name="q"
             defaultValue={q.q}
-            placeholder="Name, condition or specialty"
+            placeholder="Name or specialty"
           />
           <input
             name="city"
@@ -83,6 +85,12 @@ export default function Doctors() {
           Clear filters
         </a>
       </p>
+      {result?.total === 0 && (
+        <div className="panel">
+          <h3>No matching specialists</h3>
+          <p>Try another city or broaden your fee range.</p>
+        </div>
+      )}
       <div className="grid">
         {result?.docs.map((d) => (
           <Doctor
@@ -90,7 +98,9 @@ export default function Doctors() {
             d={d}
             choose={(d) => {
               choose(d);
-              window.scrollTo(0, 0);
+              requestAnimationFrame(() =>
+                document.querySelector(".booking")?.scrollIntoView(),
+              );
             }}
           />
         ))}
