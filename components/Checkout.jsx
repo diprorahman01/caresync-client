@@ -96,10 +96,14 @@ export default function Checkout({ a, reload }) {
       } else if (key === "refresh") {
         if (locked === "stripe")
           await api("/verify/" + encodeURIComponent(a.checkout), {});
+        if (locked === "sslcommerz") await api("/ssl/status/" + path, {});
         await refresh();
       } else {
         const endpoint = key === "sslcommerz" ? "/ssl/pay/" : "/pay/";
-        const r = await api(endpoint + path, {});
+        const r = await api(
+          endpoint + path,
+          key === "demo" ? { simulate: true } : {},
+        );
         if (!r.url) throw Error("Checkout link unavailable.");
         const url = new URL(r.url, location.origin);
         const allowed =
@@ -231,6 +235,15 @@ export default function Checkout({ a, reload }) {
                     →
                   </button>
                 ))}
+              {config.demo &&
+                config.localPay &&
+                !methods.stripe &&
+                !methods.sslcommerz &&
+                !locked && (
+                  <button disabled={!!busy} onClick={() => act("demo")}>
+                    Simulate local payment
+                  </button>
+                )}
               {locked === "stripe" && (
                 <button
                   disabled={!!busy}
