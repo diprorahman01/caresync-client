@@ -1,6 +1,5 @@
 import { links } from "../lib/links";
 import "./globals.css";
-import "./polish.css";
 import { Session } from "../components/Session";
 import { Nav, Brand } from "../components/Nav";
 import localFont from "next/font/local";
