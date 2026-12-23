@@ -1,0 +1,471 @@
+
+/* ==========================================
+   CARESYNC FUTURISTIC AUTHENTICATION DESIGN
+   ========================================== */
+
+.roleSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 6px 0 10px;
+}
+
+.roleHeading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #9299b8;
+}
+
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Account selection cards */
+
+.roleCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 125px;
+
+  padding: 16px 6px;
+
+  border: 1px solid rgba(145, 143, 255, 0.22);
+  border-radius: 15px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(109, 87, 255, 0.09),
+    rgba(20, 183, 230, 0.04)
+  );
+
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.roleCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at top,
+    rgba(139, 92, 246, 0.12),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.roleCard:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 8px 24px rgba(139, 92, 246, 0.18);
+}
+
+.roleCard:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+.roleCard:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Role icons */
+
+.roleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 14px;
+
+  color: #a78bfa;
+
+  background: linear-gradient(
+    145deg,
+    rgba(139, 92, 246, 0.17),
+    rgba(99, 102, 241, 0.07)
+  );
+
+  border: 1px solid rgba(139, 92, 246, 0.12);
+
+  transition: all 0.25s ease;
+}
+
+.roleCard strong {
+  position: relative;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.roleCard small {
+  position: relative;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  color: #9299bb;
+}
+
+/* Selected account */
+
+.active {
+  border-color: #22d3ee;
+
+  background: linear-gradient(
+    145deg,
+    rgba(34, 211, 238, 0.14),
+    rgba(139, 92, 246, 0.18)
+  );
+
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.12),
+    inset 0 0 24px rgba(139, 92, 246, 0.08);
+}
+
+.active .roleIcon {
+  color: #67e8f9;
+
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.22),
+    rgba(139, 92, 246, 0.22)
+  );
+
+  border-color: rgba(34, 211, 238, 0.25);
+
+  box-shadow:
+    0 0 16px rgba(34, 211, 238, 0.12);
+}
+
+.active strong {
+  color: #22d3ee;
+}
+
+.activeDot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #22d3ee;
+
+  box-shadow:
+    0 0 10px #22d3ee,
+    0 0 18px rgba(34, 211, 238, 0.5);
+}
+
+/* Role description */
+
+.roleHint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  min-height: 30px;
+
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.5;
+  color: #9299bb;
+}
+
+.roleHint svg {
+  flex-shrink: 0;
+  color: #67e8f9;
+}
+
+/* Gradient authentication button */
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 20px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    110deg,
+    #7545e8 0%,
+    #5946d8 45%,
+    #365dcc 100%
+  );
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 20px rgba(99, 70, 229, 0.2);
+
+  transition: all 0.25s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+
+  box-shadow:
+    0 8px 25px rgba(99, 70, 229, 0.35);
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Loading animation */
+
+.spinner {
+  display: inline-block;
+
+  width: 15px;
+  height: 15px;
+
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Google login separator */
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  margin: 5px 0 12px;
+
+  font-size: 11px;
+  color: #9299bb;
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  flex: 1;
+
+  height: 1px;
+
+  background: rgba(145, 143, 255, 0.18);
+}
+
+.separator span {
+  white-space: nowrap;
+}
+
+/* Administrator access notice */
+
+.adminNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 14px;
+
+  border: 1px solid rgba(139, 92, 246, 0.24);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.09),
+    rgba(6, 182, 212, 0.03)
+  );
+}
+
+.adminNotice svg {
+  flex-shrink: 0;
+  color: #a78bfa;
+}
+
+.adminNotice div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.adminNotice strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a78bfa;
+}
+
+.adminNotice small {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #9299bb;
+}
+
+/* Security footer */
+
+.securityFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding-top: 13px;
+
+  border-top: 1px solid rgba(145, 143, 255, 0.12);
+
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+  color: #9299bb;
+}
+
+.securityFooter svg {
+  flex-shrink: 0;
+  color: #67e8f9;
+}
+
+/* Light theme support */
+
+:global([data-theme="light"]) .roleHeading,
+:global([data-theme="light"]) .roleCard small,
+:global([data-theme="light"]) .roleHint,
+:global([data-theme="light"]) .separator,
+:global([data-theme="light"]) .adminNotice small,
+:global([data-theme="light"]) .securityFooter {
+  color: #59647e;
+}
+
+:global([data-theme="light"]) .active strong {
+  color: #087e9b;
+}
+
+:global([data-theme="light"]) .active .roleIcon,
+:global([data-theme="light"]) .roleHint svg,
+:global([data-theme="light"]) .securityFooter svg {
+  color: #087e9b;
+}
+
+:global([data-theme="light"]) .adminNotice strong {
+  color: #6941c6;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+  .roleGrid {
+    gap: 8px;
+  }
+
+  .roleCard {
+    min-height: 110px;
+    padding: 12px 5px;
+  }
+
+  .roleIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .roleCard strong {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .roleGrid {
+    gap: 5px;
+  }
+
+  .roleCard {
+    min-height: 95px;
+    padding: 10px 3px;
+  }
+
+  .roleCard small {
+    font-size: 8px;
+  }
+
+  .roleIcon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .roleIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .activeDot {
+    top: 6px;
+    right: 6px;
+    width: 5px;
+    height: 5px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .roleCard,
+  .roleIcon,
+  .submitButton {
+    transition: none;
+  }
+
+  .roleCard:hover,
+  .submitButton:hover {
+    transform: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}
