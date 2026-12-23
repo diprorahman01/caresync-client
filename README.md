@@ -2,17 +2,19 @@
 
 Next.js App Router, React JSX, TypeScript utilities, Lucide icons and Sonner notifications. The site includes specialist search, clinic browsing, patient, operator and admin dashboards, role registration, profile editing, assistant chat, support tickets, payment callbacks, receipts and saved doctors.
 
-Live site URL pending deployment. Local URL http://localhost:3000.
+[CareSync on Vercel](https://caresync-client-tau.vercel.app) · [API source and hosting guide](https://github.com/diprorahman01/caresync-server)
+
+The assistant accepts fictional questions and follow-ups. It links to verified specialists with upcoming slots and clearly labels directory-only results when AI is unavailable. Patients can resume an active checkout and refresh payment status before trying another method. Use test payments only.
 
 ## Local setup
 
-Start the companion API with npm run demo. Use Node.js 22 or 24. Run npm ci then npm run dev in this folder. For a production check run npm run build followed by npm run check and npm start.
+For the disposable API started with `npm run demo`, set `NEXT_PUBLIC_API_URL=http://localhost:5000/api` in .env.local. For the persistent API started with `npm run dev`, the default is `http://127.0.0.1:5051/api`. Use Node.js 22 or 24. Run npm ci then npm run dev in this folder. For a production check run npm run build followed by npm run check and npm start.
 
-The local demo accepts admin@caresync.com, doctor@caresync.com or patient@caresync.com with password Admin@1234. Use fictional data only.
+The local demo accepts admin@caresync.com, doctor@caresync.com or patient@caresync.com with password Admin@1234. Use fictional data only. Hosted evaluator passwords must be shared separately.
 
 ## Deploy
 
-Import this client repository into Vercel as Next.js. Set NEXT_PUBLIC_API_URL to the full Render API base ending in /api with no trailing slash. Set NEXT_PUBLIC_SUPPORT_PHONE to an authorized public support number if available. Configure the exact Vercel origin as CLIENT_URL on the API. Rebuild after changing public variables. Never put provider secrets in this repository. Verify each dashboard by signing in and refreshing the page. Test the three payment result routes with Stripe test mode and confirm the server record.
+Import this client repository into Vercel as Next.js. Set NEXT_PUBLIC_API_URL to the full Render API base ending in /api with no trailing slash. Set NEXT_PUBLIC_SUPPORT_PHONE to an authorized public support number if available. Configure the exact Vercel origin as CLIENT_URL on the API. Rebuild after changing public variables. Never put provider secrets in this repository. Verify each dashboard by signing in and refreshing the page. Add the website origin to the Google web client. Test the three payment result routes with Stripe test mode and SSLCommerz sandbox, then confirm the server record and download a PDF receipt.
 
 ## Photos
 
