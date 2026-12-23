@@ -469,3 +469,4 @@
     animation: none;
   }
 }
+.roleCard{min-height:92px;padding:10px 5px;gap:5px;border-radius:12px}.roleIcon{width:34px;height:34px;border-radius:10px}.roleCard:nth-child(1) .roleIcon{color:var(--blue)}.roleCard:nth-child(2) .roleIcon{color:var(--mint)}.roleCard:nth-child(3) .roleIcon{color:var(--violet)}.roleSection{gap:8px}.roleHeading{color:var(--muted)}
