@@ -57,11 +57,19 @@ export default function Visits({ visits, reload, notes }) {
               </span>
               {(!patient || a.payment === "Paid") && <strong>৳{a.fee}</strong>}
             </div>
+            {a.mode === "Online" && !notes && (
+              <div className="stack">
+                <strong>Online consultation</strong>
+                {a.payment !== "Paid" ? <small>Complete payment to unlock the video visit.</small> : !["Confirmed", "In-Progress"].includes(a.status) ? <small>Video access is available during confirmed or in-progress visits.</small> : !a.room ? <button type="button" className="soft" onClick={reload}>Refresh meeting access</button> : <small>Use fictional information only. Jitsi may require the host to sign in.</small>}
+              </div>
+            )}
             {a.mode === "Online" &&
+              a.payment === "Paid" &&
               a.room &&
               ["Confirmed", "In-Progress"].includes(a.status) && (
                 <a
                   className="action"
+                  style={{display:"inline-block",padding:"12px",border:"1px solid currentColor",borderRadius:12}}
                   target="_blank"
                   rel="noreferrer"
                   href={"https://meet.jit.si/CareSyncDemo" + a.room}

@@ -48,6 +48,28 @@ export default function Auth({ register = false }) {
   const [blocked, setBlocked] = useState(false);
 
   const googleRef = useRef(null);
+  const [photo, setPhoto] = useState("");
+  const [readingPhoto, setReadingPhoto] = useState(false);
+  const photoInput = useRef(null);
+  const selectPhoto = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setPhoto("");
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+      event.target.value = "";
+      return fail(new Error("Choose a JPG, PNG or WebP image up to 2 MB."));
+    }
+    setReadingPhoto(true);
+    try {
+      const data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Unable to read photo"));
+        reader.readAsDataURL(file);
+      });
+      setPhoto(data);
+    } catch (error) { fail(error); } finally { setReadingPhoto(false); }
+  };
 
   const selectedRole =
     loginRoles.find((item) => item.value === role) ||
@@ -274,7 +296,8 @@ export default function Auth({ register = false }) {
               new FormData(event.currentTarget)
             );
 
-            submit(formData);
+            if (register && photo) formData.image = photo.split(",")[1];
+            if (!readingPhoto) submit(formData);
           }}
         >
           {/* Registration fields */}
@@ -312,15 +335,17 @@ export default function Auth({ register = false }) {
                 </select>
               </label>
 
-              <label>
-                Profile image URL
-
-                <input
-                  name="avatar"
-                  type="url"
-                  placeholder="https://example.com/photo.jpg"
-                />
-              </label>
+              <div className="stack">
+                <label>
+                  Profile photo (optional)
+                  <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectPhoto} disabled={busy || readingPhoto} />
+                </label>
+                <small>JPG, PNG or WebP · Maximum 2 MB · Use a fictional profile photo only.</small>
+                {photo && <div className="row flex">
+                  <img src={photo} alt="Profile preview" width={80} height={80} style={{borderRadius:"50%",objectFit:"cover"}} />
+                  <button type="button" className="soft" disabled={busy} onClick={() => {setPhoto(""); if(photoInput.current) photoInput.current.value="";}}>Remove photo</button>
+                </div>}
+              </div>
 
               {/* Doctor registration fields */}
 
@@ -436,7 +461,7 @@ export default function Auth({ register = false }) {
 
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || readingPhoto}
             className={styles.submitButton}
           >
             {busy && (
