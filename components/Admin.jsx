@@ -163,9 +163,15 @@ export default function Admin({ overview: o, reload, page }) {
             (a) => (
               <div className="panel" key={a._id}>
                 {a.date} · {a.patientName} · {a.doctorName} · {a.status} · ৳
-                {a.fee} · {a.payment} {a.provider}
+                {a.fee} · {a.payment}
                 <small>
-                  {a._id} / {a.transaction} {a.paidAt}
+                  Gateway · {a.provider === "stripe" ? "Stripe" :
+                    a.provider === "sslcommerz" ? "SSLCommerz" :
+                    a.provider === "demo" ? "Local demo" :
+                    a.payment === "Paid" || a.transaction ? "Not recorded" : "None selected"}
+                </small>
+                <small>
+                  Booking {a._id}{a.transaction && " · Transaction " + a.transaction} {a.paidAt}
                 </small>
               </div>
             ),

@@ -48,6 +48,7 @@ export default function Auth({ register = false }) {
   const [blocked, setBlocked] = useState(false);
 
   const googleRef = useRef(null);
+  const [avatar, setAvatar] = useState("");
   const [photo, setPhoto] = useState("");
   const [readingPhoto, setReadingPhoto] = useState(false);
   const photoInput = useRef(null);
@@ -297,6 +298,15 @@ export default function Auth({ register = false }) {
             );
 
             if (register && photo) formData.image = photo.split(",")[1];
+            if (register && !photo && avatar.trim()) {
+              try {
+                const url = new URL(avatar.trim());
+                if (url.protocol !== "https:" || url.username || url.password) throw Error();
+                formData.avatar = avatar.trim();
+              } catch {
+                return fail(new Error("Enter a public HTTPS image URL without login details."));
+              }
+            }
             if (!readingPhoto) submit(formData);
           }}
         >
@@ -337,8 +347,22 @@ export default function Auth({ register = false }) {
 
               <div className="stack">
                 <label>
-                  Profile photo (optional)
-                  <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectPhoto} disabled={busy || readingPhoto} />
+                  Profile image URL (optional)
+                  <input
+                    type="url"
+                    name="avatar"
+                    placeholder="https://example.com/photo.jpg"
+                    autoComplete="off"
+                    maxLength={500}
+                    value={avatar}
+                    disabled={busy || readingPhoto || Boolean(photo)}
+                    onChange={(e) => setAvatar(e.target.value)}
+                  />
+                </label>
+                <small>Use a public HTTPS image link or upload a file. Clear your selection to switch.</small>
+                <label>
+                  Upload a profile photo (optional)
+                  <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectPhoto} disabled={busy || readingPhoto || Boolean(avatar.trim())} />
                 </label>
                 <small>JPG, PNG or WebP · Maximum 2 MB · Use a fictional profile photo only.</small>
                 {photo && <div className="row flex">

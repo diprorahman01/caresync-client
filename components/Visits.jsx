@@ -60,7 +60,7 @@ export default function Visits({ visits, reload, notes }) {
             {a.mode === "Online" && !notes && (
               <div className="stack">
                 <strong>Online consultation</strong>
-                {a.payment !== "Paid" ? <small>Complete payment to unlock the video visit.</small> : !["Confirmed", "In-Progress"].includes(a.status) ? <small>Video access is available during confirmed or in-progress visits.</small> : !a.room ? <button type="button" className="soft" onClick={reload}>Refresh meeting access</button> : <small>Use fictional information only. Jitsi may require the host to sign in.</small>}
+                {a.status === "Cancelled" ? <small>This visit was cancelled. No payment is required.</small> : a.payment !== "Paid" ? <small>{patient ? "Complete payment to unlock the video visit." : "Awaiting patient payment."}</small> : !["Confirmed", "In-Progress"].includes(a.status) ? <small>Video access is available during confirmed or in-progress visits.</small> : !a.room ? <button type="button" className="soft" onClick={reload}>Refresh meeting access</button> : <small>Use fictional information only. Jitsi may require the host to sign in.</small>}
               </div>
             )}
             {a.mode === "Online" &&
