@@ -78,7 +78,14 @@ export default function Doctors() {
           <button>Search</button>
         </form>
       )}
-      {doc && <Booking key={doc._id} doc={doc} close={() => choose(null)} />}
+      {doc && (
+        <Booking
+          initialSlot={q?.slot}
+          key={doc._id}
+          doc={doc}
+          close={() => choose(null)}
+        />
+      )}
       <p>
         {result ? result.total + " specialists found" : "Searching…"} ·{" "}
         <a className="action" href="/doctors">

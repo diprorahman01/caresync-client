@@ -15,7 +15,7 @@ import {
   Plus,
 } from "lucide-react";
 import Doctor from "../components/Doctor";
-import Departments from "../components/Departments";
+import VisitBoard from "../components/VisitBoard";
 import Feedback from "../components/Feedback";
 import Link from "next/link";
 const steps = [
@@ -65,26 +65,18 @@ export default function Home() {
   }, []);
   return (
     <>
-      <div className="aurora">
-        <img
-          className="heroArt"
-          src="/holo-heart.webp"
-          fetchPriority="high"
-          alt=""
-        />
-        <div className="intro">
-          <div className="eyebrow">
-            <i /> Online & in-clinic visits
-          </div>
+      <div className="cover">
+        <img src="/visit.webp" fetchPriority="high" alt="" />
+        <div className="coverCopy">
           <h1>
-            Your health,
+            Good care,
             <br />
-            <em>in sync.</em>
+            on your <em>time.</em>
           </h1>
-          <p>Find a specialist and book your next visit in Bangladesh.</p>
-          <form className="finder" action="/doctors">
+          <p>Book a specialist in Bangladesh, online or in person.</p>
+          <form className="quickFind" action="/doctors">
             <label>
-              <Search size={20} />
+              <Search size={19} />
               <input
                 aria-label="Doctor or specialty"
                 placeholder="Doctor or specialty"
@@ -92,16 +84,16 @@ export default function Home() {
               />
             </label>
             <label>
-              <MapPin size={19} />
+              <MapPin size={18} />
               <input
-                name="city"
                 aria-label="City"
-                placeholder="City"
+                name="city"
+                placeholder="All cities"
                 list="cities"
               />
             </label>
             <button>
-              Search <ArrowRight size={17} />
+              Search <ArrowUpRight size={18} />
             </button>
             <datalist id="cities">
               {[
@@ -118,38 +110,12 @@ export default function Home() {
               ))}
             </datalist>
           </form>
-          <div className="popular row flex">
-            <span>Popular</span>
-            {["Cardiology", "Dermatology", "Pediatrics"].map((d) => (
-              <Link key={d} href={"/doctors?department=" + d}>
-                {d}
-              </Link>
-            ))}
-          </div>
         </div>
-        {docs?.[0] && (
-          <Link
-            className="glass featuredDoc"
-            href={"/doctors?id=" + encodeURIComponent(docs[0]._id)}
-          >
-            <img src={docs[0].avatar || "/6.jpg"} alt="" />
-            <span>
-              {docs[0].name}
-              <small>{docs[0].department}</small>
-              <b>{docs[0].fee ? "View slots" : "View profile"}</b>
-            </span>
-            <ArrowRight />
-          </Link>
-        )}
+        <Link className="coverAI" href="/assistant">
+          <Sparkles size={17} /> Ask CareSync AI <ArrowUpRight size={16} />
+        </Link>
       </div>
-      <section>
-        <Heading
-          title="Explore specialties"
-          href="/departments"
-          label="View all"
-        />
-        <Departments />
-      </section>
+      <VisitBoard docs={docs} />
       <section>
         <Heading
           title="Featured specialists"
@@ -184,7 +150,7 @@ export default function Home() {
         </Link>
       </section>
       <section id="how">
-        <small className="overline">03 / Booking guide</small>
+        <small className="overline">Booking guide</small>
         <h2>How CareSync works</h2>
         <div className="steps">
           {steps.map(([Icon, title, desc], i) => (

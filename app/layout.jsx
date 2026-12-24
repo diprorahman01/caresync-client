@@ -10,19 +10,19 @@ const geist = localFont({
   display: "swap",
 });
 export const metadata = {
-  icons: { icon: "/holo-logo.svg" },
+  icons: { icon: "/mark.svg" },
   title: "CareSync | Specialist appointments",
   description:
     "Compare specialists and book an online or in-person visit in Bangladesh.",
 };
 export default function Layout({ children }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <body className={geist.className}>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{document.documentElement.dataset.theme=localStorage.theme==="light"?"light":"dark"}catch{}',
+              'try{document.documentElement.dataset.theme=localStorage.theme==="dark"?"dark":"light"}catch{}',
           }}
         />
         <Session>

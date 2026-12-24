@@ -23,7 +23,6 @@ export function Session({ children }) {
         .catch(fail)
         .finally(() => readySet(true));
     else readySet(true);
-    document.documentElement.dataset.theme = localStorage.theme || "dark";
   }, []);
   function login({ token, user }) {
     localStorage.session = token;

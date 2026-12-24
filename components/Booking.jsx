@@ -4,20 +4,29 @@ import { api } from "../lib/api";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-export default function Booking({ doc, close }) {
+export default function Booking({ doc, close, initialSlot }) {
   const { user } = useApp(),
     [slots, set] = useState(null),
     [slot, pick] = useState(""),
     router = useRouter();
   useEffect(() => {
     api("/doctors/" + doc._id)
-      .then(set)
-      .catch(fail);
-  }, [doc]);
+      .then((times) => {
+        set(times);
+        if (times.some((t) => t._id === initialSlot)) pick(initialSlot);
+        else if (initialSlot)
+          toast.info("That time is no longer available. Choose another time.");
+      })
+      .catch((e) => {
+        set([]);
+        fail(e);
+      });
+  }, [doc, initialSlot]);
   async function book(e) {
     e.preventDefault();
     if (!user) {
-      sessionStorage.returnTo = "/doctors?id=" + doc._id;
+      sessionStorage.returnTo =
+        "/doctors?" + new URLSearchParams({ id: doc._id, slot });
       return router.push("/login");
     }
     try {

@@ -1,3 +1,4 @@
+@layer foundation {
 :root {
   --bg: #fbfdfd;
   --card: white;
@@ -2716,4 +2717,5 @@ dialog,
       filter: brightness(1.09);
     }
   }
+}
 }

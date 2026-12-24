@@ -16,7 +16,7 @@ import { links } from "../lib/links";
 export function Brand() {
   return (
     <Link href="/" className="brand">
-      <img src="/holo-logo.svg" alt="" width="52" height="52" />
+      <img src="/mark.svg" alt="" width="52" height="52" />
       <span>
         Care<em>Sync</em>
       </span>
@@ -32,6 +32,15 @@ export function Nav() {
       <div className="wrap bar">
         <Brand />
         <nav className={open ? "open" : ""}>
+          {!user && (
+            <Link
+              href="/register"
+              className="mobileRegister"
+              onClick={() => set(false)}
+            >
+              Get started ↗
+            </Link>
+          )}
           {links.map(([url, title]) => (
             <Link
               onClick={() => set(false)}
@@ -41,9 +50,9 @@ export function Nav() {
             >
               {url === "/assistant" && <Sparkles size={15} />}
               {{
-                "/doctors": "Find Doctors",
+                "/doctors": "Find doctors",
                 "/departments": "Clinics",
-                "/assistant": "AI Assistant",
+                "/assistant": "AI assistant",
                 "/#how": "How it works",
               }[url] || title}
             </Link>

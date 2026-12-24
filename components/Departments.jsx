@@ -1,5 +1,14 @@
 "use client";
-import { Hospital, ArrowUpRight } from "lucide-react";
+import {
+  HeartPulse,
+  Layers,
+  Stethoscope,
+  Brain,
+  Bone,
+  Baby,
+  Hospital,
+  ArrowUpRight,
+} from "lucide-react";
 import Link from "next/link";
 import { useApp } from "./Session";
 
@@ -17,24 +26,16 @@ export default function Departments() {
     <div className="departments">
       {config.departments.map((d) => {
         const index = specialties.indexOf(d);
+        const Icon =
+          [HeartPulse, Layers, Stethoscope, Brain, Bone, Baby][index] ||
+          Hospital;
         return (
           <Link
             href={"/doctors?department=" + encodeURIComponent(d)}
             key={d}
             data-art={index}
           >
-            {index < 0 ? (
-              <Hospital size={60} />
-            ) : (
-              <span
-                className="specialArt"
-                aria-hidden="true"
-                style={{
-                  backgroundPosition:
-                    (index % 3) * 50 + "% " + (index >= 3 ? 100 : 0) + "%",
-                }}
-              />
-            )}
+            <Icon size={35} strokeWidth={1.65} aria-hidden="true" />
             <strong>{d}</strong>
             <ArrowUpRight className="corner" size={20} aria-hidden="true" />
           </Link>

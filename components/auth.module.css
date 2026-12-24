@@ -470,3 +470,10 @@
   }
 }
 .roleCard{min-height:92px;padding:10px 5px;gap:5px;border-radius:12px}.roleIcon{width:34px;height:34px;border-radius:10px}.roleCard:nth-child(1) .roleIcon{color:var(--blue)}.roleCard:nth-child(2) .roleIcon{color:var(--mint)}.roleCard:nth-child(3) .roleIcon{color:var(--violet)}.roleSection{gap:8px}.roleHeading{color:var(--muted)}
+.roleCard,.roleCard:hover:not(:disabled){color:var(--ink);background:var(--card);border-color:var(--edge);box-shadow:none}
+.roleCard:before{display:none}
+.roleCard.active,.roleCard:hover:not(:disabled){background:var(--faint);border-color:var(--accent)}
+.roleCard .roleIcon,.roleHint,.adminNotice{background:var(--faint);color:var(--accent);border-color:var(--edge)}
+.active strong,.roleHint svg,.securityFooter svg,.adminNotice strong{color:var(--accent)}
+.roleCard small,.securityFooter,.separator span,.adminNotice small{color:var(--muted)}
+.activeDot{background:var(--accent);box-shadow:none}
