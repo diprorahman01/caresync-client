@@ -26,13 +26,13 @@ export default function About() {
           ],
           [
             ShieldCheck,
-            "How review works",
-            "An administrator reviews the sample licence and certificate submitted for each doctor account. All profiles are fictional.",
+            "Our vision",
+            "People across Bangladesh should be able to find a suitable specialist, whether they live near a clinic or need a video visit.",
           ],
           [
             Hospital,
             "Partner centres",
-            "See how clinics such as Maple Medical Centre and Lakeview Health organise their departments.",
+            "Our demo connects Maple Medical Centre in Dhaka, Bluebell Clinic in Chattogram and Lakeview Health in Sylhet.",
           ],
         ].map(([Icon, t, d]) => (
           <article className="panel" key={t}>
@@ -42,12 +42,35 @@ export default function About() {
           </article>
         ))}
       </div>
+      <section>
+        <div className="overline">Academic demonstration</div>
+        <h2>Clinical advisory team</h2>
+        <p>These fictional roles illustrate how a clinical team could review the service.</p>
+        <div className="grid">
+          {[
+            ["Dr. Farhan Ahmed", "Cardiology", "Reviews how specialist credentials and clinic details are presented."],
+            ["Dr. Nabila Karim", "Neurology", "Reviews the assistant’s department suggestions and emergency warnings."],
+            ["Dr. Arif Hasan", "Pediatrics", "Checks that booking instructions are clear for parents and caregivers."],
+          ].map(([name, field, task]) => (
+            <article className="panel" key={name}>
+              <small>{field}</small>
+              <h3>{name}</h3>
+              <p>{task}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="panel">
+        <h2>Clinical standards</h2>
+        <p><strong>Credential review.</strong> An administrator checks the sample licence and certificate before a doctor appears in the directory.</p>
+        <p><strong>Patient information.</strong> Use fictional details only. Patients can view their own visits, and clinicians can review their assigned appointments.</p>
+        <p><strong>Scope of guidance.</strong> The assistant suggests departments. It cannot diagnose or prescribe. For emergencies, seek immediate local help.</p>
+      </section>
       <section className="panel between flex">
         <div>
           <h3>Explore the clinic directory</h3>
           <p>
-            For learning only. CareSync has no clinical advisory team and does
-            not provide medical care.
+            CareSync is an academic demo. All profiles and centres are fictional.
           </p>
         </div>
         <a className="action" href="/departments">
