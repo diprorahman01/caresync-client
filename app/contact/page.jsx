@@ -3,6 +3,9 @@ import { api } from "../../lib/api";
 import { fail } from "../../components/Session";
 import { toast } from "sonner";
 export default function Contact() {
+  const number = process.env.NEXT_PUBLIC_SUPPORT_PHONE?.trim() || "";
+  const dial = number.replace(/[ ()-]/g, "");
+  const active = /^\+?[1-9]\d{6,14}$|^0\d{7,12}$/.test(dial);
   return (
     <>
       <div className="overline">CareSync support</div>
@@ -44,19 +47,17 @@ export default function Contact() {
         <div className="panel">
           <small>Service area</small>
           <h3>Dhaka, Bangladesh</h3>
-          <p>
-            For non-urgent support, submit a demo ticket. No live support line
-            is staffed.
-          </p>
-          {process.env.NEXT_PUBLIC_SUPPORT_PHONE && (
-            <a
-              className="action"
-              href={"tel:" + process.env.NEXT_PUBLIC_SUPPORT_PHONE}
-            >
-              Support · {process.env.NEXT_PUBLIC_SUPPORT_PHONE}
-            </a>
+          <h3>Support hotline</h3>
+          {active ? (
+            <a className="action" href={"tel:" + dial}>{number}</a>
+          ) : (
+            <div>
+              <strong>+880 1XXX XXX 000</strong>
+              <small>Demo number only · Calls are disabled</small>
+            </div>
           )}
-          <p>Emergency services in Bangladesh · 999</p>
+          <p>For booking or payment questions, send a support request using the form.</p>
+          <p>Emergency services in Bangladesh · <strong>999</strong></p>
           <iframe
             title="Dhaka area map"
             width="100%"
