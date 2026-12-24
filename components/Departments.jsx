@@ -1,46 +1,38 @@
 "use client";
-import {
-  HeartPulse,
-  Layers,
-  Stethoscope,
-  Brain,
-  Bone,
-  Baby,
-  Hospital,
-  ArrowUpRight,
-} from "lucide-react";
+import { Hospital, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "./Session";
 
-const specialties = [
-  "Cardiology",
-  "Dermatology",
-  "General Medicine",
-  "Neurology",
-  "Orthopedics",
-  "Pediatrics",
-];
+const artwork = {
+  "Cardiology": "cardiology",
+  "Dermatology": "dermatology",
+  "General Medicine": "general-medicine",
+  "Neurology": "neurology",
+  "Orthopedics": "orthopedics",
+  "Pediatrics": "pediatrics",
+};
+
 export default function Departments() {
   const { config } = useApp();
   return (
     <div className="departments">
-      {config.departments.map((d) => {
-        const index = specialties.indexOf(d);
-        const Icon =
-          [HeartPulse, Layers, Stethoscope, Brain, Bone, Baby][index] ||
-          Hospital;
-        return (
-          <Link
-            href={"/doctors?department=" + encodeURIComponent(d)}
-            key={d}
-            data-art={index}
-          >
-            <Icon size={35} strokeWidth={1.65} aria-hidden="true" />
+      {config.departments.map((d) => (
+        <Link
+          className="departmentCard"
+          href={"/doctors?department=" + encodeURIComponent(d)}
+          key={d}
+        >
+          <div className="departmentArtwork">
+            {Object.hasOwn(artwork, d)
+              ? <img src={"/specialties/" + artwork[d] + ".webp"} alt="" loading="lazy" />
+              : <Hospital size={54} aria-hidden="true" />}
+          </div>
+          <div className="departmentLabel">
             <strong>{d}</strong>
-            <ArrowUpRight className="corner" size={20} aria-hidden="true" />
-          </Link>
-        );
-      })}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </div>
+        </Link>
+      ))}
     </div>
   );
 }

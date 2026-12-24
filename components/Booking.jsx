@@ -1,4 +1,5 @@
 "use client";
+import { doctorPortrait } from "../lib/portraits.mjs";
 import { useApp, fail } from "./Session";
 import { api } from "../lib/api";
 import { useEffect, useState } from "react";
@@ -45,7 +46,7 @@ export default function Booking({ doc, close, initialSlot }) {
     <form className="panel stack booking" onSubmit={book}>
       <div className="between">
         <div className="row">
-          <img className="portrait" src={doc.avatar || "/6.jpg"} alt="" />
+          <img className="portrait" src={doctorPortrait(doc)} alt="" />
           <div>
             <small>{doc.department}</small>
             <h2>{doc.name}</h2>

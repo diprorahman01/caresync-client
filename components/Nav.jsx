@@ -1,4 +1,5 @@
 "use client";
+import { doctorPortrait } from "../lib/portraits.mjs";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -79,8 +80,8 @@ export function Nav() {
               }}
             >
               <summary className="row">
-                {user.avatar ? (
-                  <img className="avatar" src={user.avatar} alt="" />
+                {(user.avatar || user.role === "operator") ? (
+                  <img className="avatar" src={user.role === "operator" ? doctorPortrait(user) : user.avatar} alt="" />
                 ) : (
                   <span className="initial">{user.name[0]}</span>
                 )}

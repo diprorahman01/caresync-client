@@ -1,4 +1,5 @@
 "use client";
+import { doctorPortrait } from "../../lib/portraits.mjs";
 import {
   Sparkles,
   Send,
@@ -105,7 +106,7 @@ export default function Assistant() {
                         className={styles.doc}
                         href={"/doctors?id=" + encodeURIComponent(d._id)}
                       >
-                        <img src={d.avatar || "/6.jpg"} alt="" />
+                        <img src={doctorPortrait(d)} alt="" />
                         <span>
                           <strong>{d.name}</strong>
                           <small>

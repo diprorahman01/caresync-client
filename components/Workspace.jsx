@@ -1,4 +1,5 @@
 "use client";
+import { doctorPortrait } from "../lib/portraits.mjs";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
@@ -109,8 +110,8 @@ export default function Workspace({ role, data, reload, View }) {
     <div className="workspace">
       <aside className="panel">
         <div className="row identity">
-          {user.avatar ? (
-            <img className="avatar" src={user.avatar} alt="" />
+          {(user.avatar || user.role === "operator") ? (
+            <img className="avatar" src={user.role === "operator" ? doctorPortrait(user) : user.avatar} alt="" />
           ) : (
             <span className="initial">{user.name[0]}</span>
           )}

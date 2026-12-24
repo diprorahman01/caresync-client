@@ -4,6 +4,11 @@ import Departments from "../../components/Departments";
 import { api } from "../../lib/api";
 import { useEffect, useState } from "react";
 import { fail } from "../../components/Session";
+const clinicArtwork = {
+  "Maple Medical Centre": "maple",
+  "Bluebell Clinic": "bluebell",
+  "Lakeview Health": "lakeview",
+};
 export default function Clinics() {
   const [docs, set] = useState([]);
   useEffect(() => {
@@ -24,23 +29,24 @@ export default function Clinics() {
         <div className="grid">
           {[...new Set(docs.map((d) => d.clinic))].map((c) => (
             <a
-              className="panel clinic"
+              className="panel clinic clinicCard"
               key={c}
               href={"/doctors?q=" + encodeURIComponent(c)}
             >
-              <div className="between">
-                <Hospital />
-                <ArrowUpRight size={18} />
+              <div className="clinicArtwork">
+                {Object.hasOwn(clinicArtwork, c)
+                  ? <img src={"/specialties/" + clinicArtwork[c] + ".webp"} alt="" loading="lazy" />
+                  : <Hospital size={54} aria-hidden="true" />}
               </div>
-              <h3>{c}</h3>
-              <small>{docs.find((d) => d.clinic === c)?.city}</small>
-              <p>
-                {docs
-                  .filter((d) => d.clinic === c)
-                  .map((d) => d.department)
-                  .join(" · ")}
-              </p>
-              <span className="action">View specialists →</span>
+              <div className="clinicDetails">
+                <div className="between">
+                  <small>{docs.find((d) => d.clinic === c)?.city}</small>
+                  <ArrowUpRight size={18} />
+                </div>
+                <h3>{c}</h3>
+                <p>{[...new Set(docs.filter(d => d.clinic === c).map(d => d.department))].join(" · ")}</p>
+                <span className="action">View specialists →</span>
+              </div>
             </a>
           ))}
         </div>

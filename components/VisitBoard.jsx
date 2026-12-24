@@ -1,4 +1,5 @@
 "use client";
+import { doctorPortrait } from "../lib/portraits.mjs";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -42,7 +43,7 @@ function Schedule({ doctor: d, dates }) {
   return (
     <div className="schedule">
       <Link className="specialist" href={profile}>
-        <img alt="" src={d.avatar || "/6.jpg"} />
+        <img alt="" src={doctorPortrait(d)} />
         <span>
           <b>
             {d.name} <BadgeCheck size={17} />
